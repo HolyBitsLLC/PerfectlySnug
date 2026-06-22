@@ -9,6 +9,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 
 from .client import TopperClient
 from .const import (
+    BACKOFF_INTERVAL_MAX,
     CONF_ROOM_TEMP_ENTITY,
     POLL_SETTINGS,
     UPDATE_INTERVAL,
@@ -41,6 +42,7 @@ class PerfectlySnugCoordinator(DataUpdateCoordinator[dict[str, dict[int, int]]])
         self.room_temp_entity = room_temp_entity
         self.room_temp: float | None = None
         self._zone_last_success: dict[str, datetime] = {}
+        self._zone_fail_count: dict[str, int] = {}
         self._pending_refresh: asyncio.TimerHandle | None = None
 
     def is_zone_available(self, zone: str) -> bool:
@@ -72,8 +74,20 @@ class PerfectlySnugCoordinator(DataUpdateCoordinator[dict[str, dict[int, int]]])
                 settings = await client.async_get_settings(POLL_SETTINGS)
                 data[zone] = settings
                 self._zone_last_success[zone] = datetime.now(timezone.utc)
+                if self._zone_fail_count.get(zone, 0) > 0:
+                    _LOGGER.info(
+                        "Zone %s recovered after %d consecutive failures",
+                        zone, self._zone_fail_count[zone],
+                    )
+                self._zone_fail_count[zone] = 0
             except ConnectionError as err:
-                _LOGGER.warning("Failed to update %s zone: %s", zone, err)
+                self._zone_fail_count.setdefault(zone, 0)
+                self._zone_fail_count[zone] += 1
+                backoff = self._current_backoff()
+                _LOGGER.warning(
+                    "Failed to update %s zone (failure #%d, next poll in %ds): %s",
+                    zone, self._zone_fail_count[zone], backoff, err,
+                )
 
         tasks = [fetch_zone(z, c) for z, c in self.clients.items()]
         await asyncio.gather(*tasks)
@@ -81,6 +95,7 @@ class PerfectlySnugCoordinator(DataUpdateCoordinator[dict[str, dict[int, int]]])
         if not data:
             raise UpdateFailed("Could not reach any topper zone")
 
+        self._schedule_backoff_update()
         return data
 
     async def async_set_setting(
@@ -124,3 +139,22 @@ class PerfectlySnugCoordinator(DataUpdateCoordinator[dict[str, dict[int, int]]])
         if self._pending_refresh is not None:
             self._pending_refresh.cancel()
             self._pending_refresh = None
+
+    def _current_backoff(self) -> int:
+        """Calculate the poll interval with exponential backoff based on failures."""
+        max_failures = max(self._zone_fail_count.values(), default=0)
+        if max_failures == 0:
+            return UPDATE_INTERVAL
+        backoff = UPDATE_INTERVAL * (2 ** (max_failures - 1))
+        return min(backoff, BACKOFF_INTERVAL_MAX)
+
+    def _schedule_backoff_update(self):
+        """Adjust the update interval using exponential backoff."""
+        backoff = self._current_backoff()
+        new_interval = timedelta(seconds=backoff)
+        if self.update_interval != new_interval:
+            self.update_interval = new_interval
+            _LOGGER.debug(
+                "Poll interval set to %ds (max failures: %d)",
+                backoff, max(self._zone_fail_count.values(), default=0),
+            )

@@ -71,3 +71,4 @@ TEMP_SETTINGS = {
 PLATFORMS = ["sensor", "switch", "number"]
 
 UPDATE_INTERVAL = 30  # seconds
+BACKOFF_INTERVAL_MAX = 300  # seconds — cap exponential backoff for offline zones
