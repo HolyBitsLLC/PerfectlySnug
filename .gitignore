@@ -10,3 +10,19 @@ docs/proxy_logs/
 docs/ws_logs/
 docs/web_dump/
 .env
+.env.*
+*.env
+
+# Personal health exports (Apple Health / Health Auto Export) — never commit
+HealthAutoExport-*
+
+# Regenerable local telemetry and analysis output (contains site data)
+docs/overnight_data.json
+tools/backtest_results.json
+
+# Runtime state and cached credentials — never commit
+.github_token
+controller_state*.json
+learned_*.json
+learned_preferences.json
+sleep_ratings.jsonl

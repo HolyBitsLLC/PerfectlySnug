@@ -12,7 +12,7 @@ Training data format (collected by sleep_controller_v2.py):
 
 Usage:
     # From controller state on HA Green:
-    scp root@192.168.0.106:/addon_configs/a0d7b954_appdaemon/apps/controller_state.json /tmp/
+    scp root@192.0.2.106:/addon_configs/a0d7b954_appdaemon/apps/controller_state.json /tmp/
     python3 ml/train_stage_classifier.py --state /tmp/controller_state.json
 
     # Or from a manually created CSV:
@@ -372,7 +372,7 @@ def main():
 
     print(f"\nDeploy to HA Green:")
     print(f"  scp {output_path} "
-          f"root@192.168.0.106:/addon_configs/"
+          f"root@192.0.2.106:/addon_configs/"
           f"a0d7b954_appdaemon/apps/stage_classifier.json")
 
 

@@ -4,13 +4,15 @@ After=network.target postgresql.service
 
 [Service]
 Type=simple
-User=mikemones
-WorkingDirectory=/home/mikemones/health_receiver
-ExecStart=/home/mikemones/health_receiver/.venv/bin/uvicorn app:app --host 0.0.0.0 --port 8080 --timeout-keep-alive 30
+User=sleepsync
+WorkingDirectory=/home/sleepsync/health_receiver
+# Supply DB_PASS (and optionally DB_HOST/DB_USER/DB_NAME) here — never in git.
+EnvironmentFile=-/etc/health-receiver.env
+ExecStart=/home/sleepsync/health_receiver/.venv/bin/uvicorn app:app --host 0.0.0.0 --port 8080 --timeout-keep-alive 30
 Restart=always
 RestartSec=5
 
-# Memory safety: kill the service, not the whole Pi
+# Memory safety: kill the service, not the whole host
 MemoryMax=300M
 MemoryHigh=200M
 

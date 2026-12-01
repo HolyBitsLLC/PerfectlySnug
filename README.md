@@ -45,7 +45,7 @@ PerfectlySnug Topper ← AppDaemon Controller v3 → reads body sensors
 
 ### Known Issues
 - **DEADBAND_F and OCCUPANCY_THRESHOLD_F were missing** (Mar 10-11): These constants were used in the control loop but never defined in the constants section. Caused NameError crash every loop iteration — controller would initialize and read the current setting but never adjust it. Fixed Mar 11 by adding both back. Also fixed LOOP_INTERVAL_SEC (was 300 in code but should have been 900 per tuning).
-- **SleepSync webhook URL was hardcoded to local IP** (Mar 11): `http://192.168.0.106:8123` — only works on LAN. But the REAL issue was **App Transport Security (ATS)**: watchOS blocks plain `http://` requests by default. Without an `NSAppTransportSecurity` exception in Info.plist, every request was silently rejected by the OS before hitting the network — even on the local network. Fixed both: switched URL to Nabu Casa HTTPS + added ATS exception for local IP fallback. Requires recompiling and deploying SleepSync to the watch.
+- **SleepSync webhook URL was hardcoded to local IP** (Mar 11): `http://192.0.2.106:8123` — only works on LAN. But the REAL issue was **App Transport Security (ATS)**: watchOS blocks plain `http://` requests by default. Without an `NSAppTransportSecurity` exception in Info.plist, every request was silently rejected by the OS before hitting the network — even on the local network. Fixed both: switched URL to Nabu Casa HTTPS + added ATS exception for local IP fallback. Requires recompiling and deploying SleepSync to the watch.
 - **SleepSync data sparse**: watchOS background execution unreliable. Dispatch polling works but only when app is running. Need iPhone companion app for Shortcuts-triggered auto-start.
 - **PID oscillated on first night**: fixed with deadband + longer loop + halved gains
 - **GitHub token path**: AppDaemon Docker container sees `/config/apps/`, host sees `/addon_configs/.../apps/`. Code tries both.
@@ -54,14 +54,14 @@ PerfectlySnug Topper ← AppDaemon Controller v3 → reads body sensors
 ### Deploy Commands
 ```bash
 # Controller to AppDaemon (from local network):
-scp appdaemon/sleep_controller_v3.py appdaemon/apps.yaml root@192.168.0.106:/addon_configs/a0d7b954_appdaemon/apps/
+scp appdaemon/sleep_controller_v3.py appdaemon/apps.yaml root@192.0.2.106:/addon_configs/a0d7b954_appdaemon/apps/
 
 # Controller to AppDaemon (remote via Nabu Casa SSH terminal):
-curl -sL https://raw.githubusercontent.com/mike-mones/PerfectlySnug/main/appdaemon/sleep_controller_v3.py -o /addon_configs/a0d7b954_appdaemon/apps/sleep_controller_v3.py
-curl -sL https://raw.githubusercontent.com/mike-mones/PerfectlySnug/main/appdaemon/apps.yaml -o /addon_configs/a0d7b954_appdaemon/apps/apps.yaml
+curl -sL https://raw.githubusercontent.com/HolyBitsLLC/PerfectlySnug/main/appdaemon/sleep_controller_v3.py -o /addon_configs/a0d7b954_appdaemon/apps/sleep_controller_v3.py
+curl -sL https://raw.githubusercontent.com/HolyBitsLLC/PerfectlySnug/main/appdaemon/apps.yaml -o /addon_configs/a0d7b954_appdaemon/apps/apps.yaml
 
 # HA core restart (for config.yaml changes):
-ssh root@192.168.0.106 'ha core check && ha core restart'
+ssh root@192.0.2.106 'ha core check && ha core restart'
 
 # Run tests:
 python3 -m pytest PerfectlySnug/tests/test_controller_v3.py -v
@@ -147,7 +147,7 @@ Responsive Cooling parameters).
 
 ```bash
 # Step 1: Find the device on the network
-cd /Users/mikemones/Documents/GitHub/PerfectlySnug
+cd ~/Documents/GitHub/PerfectlySnug
 python3 tools/discover_device.py
 
 # Step 2: Capture traffic (use the device IP from Step 1)
@@ -198,15 +198,14 @@ Every 5 minutes during sleep, it:
 ### Deploy Workflow
 ```bash
 # Edit locally, then SCP to HA Green:
-scp PerfectlySnug/appdaemon/sleep_controller_v2.py root@192.168.0.106:/addon_configs/a0d7b954_appdaemon/apps/
-scp PerfectlySnug/ml/state/controller_state.json root@192.168.0.106:/addon_configs/a0d7b954_appdaemon/apps/
-scp PerfectlySnug/appdaemon/apps.yaml root@192.168.0.106:/addon_configs/a0d7b954_appdaemon/apps/
+scp PerfectlySnug/appdaemon/sleep_controller_v2.py root@192.0.2.106:/addon_configs/a0d7b954_appdaemon/apps/
+scp PerfectlySnug/appdaemon/apps.yaml root@192.0.2.106:/addon_configs/a0d7b954_appdaemon/apps/
 
 # Restart AppDaemon:
-ssh root@192.168.0.106 "ha addons restart a0d7b954_appdaemon"
+ssh root@192.0.2.106 "ha addons restart a0d7b954_appdaemon"
 
 # Check logs:
-ssh root@192.168.0.106 "ha addons logs a0d7b954_appdaemon --lines 30"
+ssh root@192.0.2.106 "ha addons logs a0d7b954_appdaemon --lines 30"
 ```
 
 ### Sleep Curve (Body Temperature Targets)
@@ -249,9 +248,9 @@ Uses `HKObserverQuery` with `.immediate` background delivery. When the Watch wri
 See [SleepSync README](../SleepSync/README.md) for setup instructions.
 
 ### HA Webhook Automation
-- Webhook: `http://192.168.0.106:8123/api/webhook/apple_health_import` (local_only)
+- Webhook: `http://192.0.2.106:8123/api/webhook/apple_health_import` (local_only)
 - Source: `config/apple_health_automation_v2.yaml`
-- Deploy: `python3 /tmp/build_automation.py && scp /tmp/automations_new.yaml root@192.168.0.106:/homeassistant/automations.yaml`
+- Deploy: `python3 /tmp/build_automation.py && scp /tmp/automations_new.yaml root@192.0.2.106:/homeassistant/automations.yaml`
 - Handles both aggregated and disaggregated HAE payload formats
 - Updates: `input_number.apple_health_hr_avg`, `input_number.apple_health_hrv`
 

@@ -51,8 +51,8 @@ TEMP_SENSOR_IDS = {30, 31, 32, 33, 34}  # THH(35) and THF(36) use unknown encodi
 
 # Zone configuration
 ZONES = {
-    "left": "192.168.0.159",
-    "right": "192.168.0.211",
+    "left": "192.0.2.159",
+    "right": "192.0.2.211",
 }
 
 

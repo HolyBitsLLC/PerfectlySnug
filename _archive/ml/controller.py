@@ -192,22 +192,22 @@ class TargetTrajectory:
         return base + self.learned_offset_f + phase_offset
 
 
-# ── Sleeper Profile (Mike's initial seed) ────────────────────────────────
+# ── Sleeper Profile (example initial seed) ────────────────────────────────
 
 def make_warm_sleeper_trajectory() -> TargetTrajectory:
     """
     Seed for a warm sleeper who prefers aggressive cooling (-7 to -9)
     but wakes up cold mid-night.
 
-    Based on Mike's data:
+    Based on example overnight data:
       - Body sensor reads 80-85°F even at -9 setting
       - Wakes cold around 3AM (REM phase)
       - Runs warm (sweats without cooling)
 
-    Target body temps are calibrated from his overnight data:
+    Target body temps are calibrated from that overnight data:
       - At -9, body sensor stabilized ~78-80°F during deep sleep
       - Rose to 83-85°F toward morning
-      - 78°F seems to be his comfortable deep sleep temp
+      - 78°F seems to be the comfortable deep sleep temp
       - Cold waking happens when body drops below ~76°F during REM
     """
     return TargetTrajectory(

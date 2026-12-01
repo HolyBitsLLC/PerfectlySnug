@@ -5,7 +5,7 @@ Runs as a lightweight HTTP service that the HA automation calls.
 Reads the current sensor state from HA and returns a recommended setting.
 
 Usage:
-    python3 ml/serve.py --model ml/models/snug_model_latest.pkl --ha-url http://192.168.0.106:8123
+    python3 ml/serve.py --model ml/models/snug_model_latest.pkl --ha-url http://192.0.2.106:8123
 
 The HA automation calls:
     POST http://localhost:8551/predict/left
@@ -24,7 +24,7 @@ from urllib.request import Request, urlopen
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
 MODEL_DIR = Path(__file__).parent / "models"
-HA_URL = os.environ.get("HA_URL", "http://192.168.0.106:8123")
+HA_URL = os.environ.get("HA_URL", "http://192.0.2.106:8123")
 HA_TOKEN = os.environ.get("HA_TOKEN", "")
 PORT = 8551
 

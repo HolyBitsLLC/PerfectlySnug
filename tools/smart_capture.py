@@ -2,7 +2,7 @@
 """
 Smart traffic capture targeting the two Perfectly Snug topper zones.
 
-Captures traffic to/from both 192.168.0.159 and 192.168.0.211.
+Captures traffic to/from both 192.0.2.159 and 192.0.2.211.
 Requires sudo for raw packet capture (tcpdump).
 
 Usage: sudo python3 tools/smart_capture.py [duration_seconds]
@@ -25,8 +25,8 @@ import re
 from datetime import datetime
 from pathlib import Path
 
-ZONE_1 = "192.168.0.159"
-ZONE_2 = "192.168.0.211"
+ZONE_1 = "192.0.2.159"
+ZONE_2 = "192.0.2.211"
 CAPTURES_DIR = Path(__file__).parent.parent / "docs" / "captures"
 
 

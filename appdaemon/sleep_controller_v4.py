@@ -23,7 +23,7 @@ Key principles:
   - Room temp compensation is physics, always applied
   - User runs warm, NEVER set above 0 (neutral)
   - User overrides are SACRED — never fight them
-  - Everything logged to Postgres (192.168.0.75)
+  - Everything logged to Postgres (192.0.2.75)
 
 Firmware behavior (experimentally verified):
   L1=-8 → targets ~69°F surface (max cooling)
@@ -126,11 +126,12 @@ E_SLEEP_STAGE = "input_text.apple_health_sleep_stage"
 E_SLEEP_MODE = "input_boolean.sleep_mode"
 
 # Postgres
-PG_HOST = "192.168.0.75"
+PG_HOST = "192.0.2.75"
 PG_PORT = 5432
 PG_DB = "sleepdata"
 PG_USER = "sleepsync"
-PG_PASS = "sleepsync_local"
+# Set PG_PASS in the AppDaemon environment. Never commit it.
+PG_PASS = os.environ.get("PG_PASS", "")
 
 # State file (backup — primary state is in-memory)
 _container = Path("/config/apps")

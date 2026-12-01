@@ -1,5 +1,5 @@
 -- PerfectlySnug Data Validation Queries
--- Run: PGPASSWORD=sleepsync_local psql -h 192.168.0.75 -U sleepsync -d sleepdata -f 003_validation.sql
+-- Run: PGPASSWORD="$PG_PASS" psql -h <db-host> -U sleepsync -d sleepdata -f 003_validation.sql
 
 -- ============================================================
 -- 1. GAP DETECTION: Find missing 5-min intervals

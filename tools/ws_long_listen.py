@@ -10,7 +10,7 @@ from datetime import datetime
 from pathlib import Path
 import websockets
 
-ZONES = {"zone1": "192.168.0.159", "zone2": "192.168.0.211"}
+ZONES = {"zone1": "192.0.2.159", "zone2": "192.0.2.211"}
 LOG_DIR = Path(__file__).parent.parent / "docs" / "ws_logs"
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 ts = datetime.now().strftime("%Y%m%d_%H%M%S")

@@ -88,7 +88,7 @@ async def read_all(name, ip):
 async def main():
     print("CURRENT STATE OF BOTH ZONES\n")
     print("(Bed should be empty right now — compare THH/THF to room temp)")
-    for name, ip in [("LEFT", "192.168.0.159"), ("RIGHT", "192.168.0.211")]:
+    for name, ip in [("LEFT", "192.0.2.159"), ("RIGHT", "192.0.2.211")]:
         await read_all(name, ip)
 
 asyncio.run(main())

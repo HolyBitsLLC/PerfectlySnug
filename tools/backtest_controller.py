@@ -26,7 +26,7 @@ logging.basicConfig(
 )
 log = logging.getLogger("backtest")
 
-INFLUX_URL = "http://192.168.0.106:8086"
+INFLUX_URL = "http://192.0.2.106:8086"
 INFLUX_DB = "perfectly_snug"
 
 # Import controller trajectory

@@ -1,5 +1,5 @@
 -- PerfectlySnug Analysis Views
--- Run as sleepsync: PGPASSWORD=sleepsync_local psql -h 192.168.0.75 -U sleepsync -d sleepdata -f 002_analysis_views.sql
+-- Run as sleepsync: PGPASSWORD="$PG_PASS" psql -h <db-host> -U sleepsync -d sleepdata -f 002_analysis_views.sql
 --
 -- These views are already applied to the database. Re-run this file to update them.
 

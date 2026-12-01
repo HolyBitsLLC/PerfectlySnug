@@ -169,11 +169,11 @@ if precool:
     else:
         check("Pre-cool has ever fired", False, "last_triggered is null — never fired!")
 
-# ── LINK 6: Person presence (Mike is home) ──────────────────────────
+# ── LINK 6: Person presence (user is home) ──────────────────────────
 print("━━ LINK 6: Presence ━━")
-person = get_state("person.michael_mones")
+person = get_state("person.example_user")
 if person:
-    check("Mike is home",
+    check("User is home",
           person["state"] == "home",
           f"State: {person['state']}")
 else:
@@ -229,7 +229,7 @@ else:
 
 # ── LINK 9: Webhook endpoint reachable ──────────────────────────────
 print("━━ LINK 9: Webhook Endpoint ━━")
-webhook_url = "https://71gpwlkh7etf6xbve4xol5rdbfrovjt6.ui.nabu.casa/api/webhook/apple_health_import"
+webhook_url = "https://example.ui.nabu.casa/api/webhook/apple_health_import"
 try:
     # Send an empty/minimal payload — should get 200 even if data is ignored
     time.sleep(0.5)
@@ -259,7 +259,7 @@ try:
         "input_number.apple_health_hr_avg",
         "input_number.apple_health_hrv",
         "input_text.apple_health_sleep_stage",
-        "person.michael_mones",
+        "person.example_user",
         "automation.topper_pre_cool_start_9_pm",
         "automation.topper_morning_off_9_30_am",
         "automation.topper_vacation_mode_not_home_by_1_am",

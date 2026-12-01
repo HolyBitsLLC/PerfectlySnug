@@ -5,13 +5,13 @@ Uses the SSH add-on's stdin API to run commands remotely.
 """
 import os, urllib.request, json, sys, time
 
-HA_URL = os.environ.get("HA_URL", "https://71gpwlkh7etf6xbve4xol5rdbfrovjt6.ui.nabu.casa")
+HA_URL = os.environ.get("HA_URL", "https://example.ui.nabu.casa")
 TOKEN = os.environ.get("HA_TOKEN")
 if not TOKEN:
     sys.exit("Set HA_TOKEN env var")
 
 ADDON = "a0d7b954_appdaemon"
-REPO = "mike-mones/PerfectlySnug"
+REPO = "HolyBitsLLC/PerfectlySnug"
 BRANCH = "main"
 FILE = "appdaemon/sleep_controller_v2.py"
 DEST = "/addon_configs/a0d7b954_appdaemon/apps/sleep_controller_v2.py"

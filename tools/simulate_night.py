@@ -8,7 +8,7 @@ Simulates a full night of sleep, including:
   - Entity state verification after each cycle
 
 Usage:
-    export HA_URL="http://192.168.0.106:8123"
+    export HA_URL="http://192.0.2.106:8123"
     export HA_TOKEN="your_long_lived_token"
 
     # Full simulation (8-hour night compressed to ~2 min, dry-run)
@@ -60,7 +60,7 @@ except ImportError:
 
 # ── Configuration ────────────────────────────────────────────────────────
 
-HA_URL = os.environ.get("HA_URL", "http://192.168.0.106:8123")
+HA_URL = os.environ.get("HA_URL", "http://192.0.2.106:8123")
 HA_TOKEN = os.environ.get("HA_TOKEN", "")
 WEBHOOK_URL = f"{HA_URL}/api/webhook/apple_health_import"
 
@@ -344,7 +344,7 @@ def simulate_night(
     physiology = SleepPhysiology()
     total_min = total_hours * 60
     current_setting = 1  # Start at -9 (aggressive cooling)
-    # Mike never wants heating — backtested against real data shows -3 is the
+    # The user never wants heating — backtested against example data shows -3 is the
     # absolute max during actual sleep; 0/+1 only appear post-wake artifacts
     max_setting_for_user = 7  # raw 7 = display -3
 

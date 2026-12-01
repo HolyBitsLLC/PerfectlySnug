@@ -32,7 +32,7 @@ influxdb:
 # ─── Option B: InfluxDB v2 (if using external InfluxDB) ──
 # influxdb:
 #   api_version: 2
-#   host: 192.168.0.XXX
+#   host: 192.0.2.10   # example documentation address
 #   port: 8086
 #   token: YOUR_INFLUXDB_TOKEN
 #   organization: home

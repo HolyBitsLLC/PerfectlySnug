@@ -5,7 +5,7 @@ Reads historical data from InfluxDB, constructs training samples
 from manual override events, and trains a LightGBM model.
 
 Usage:
-    python3 ml/train.py --influx-url http://192.168.0.106:8086 --influx-token <token>
+    python3 ml/train.py --influx-url http://192.0.2.106:8086 --influx-token <token>
     
 Or with CSV export:
     python3 ml/train.py --csv-dir ml/data/

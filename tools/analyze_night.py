@@ -20,11 +20,11 @@ import psycopg2
 import psycopg2.extras
 
 # ── DB connection ────────────────────────────────────────────
-PG_HOST = os.environ.get("PG_HOST", "192.168.0.75")
+PG_HOST = os.environ.get("PG_HOST", "192.0.2.75")
 PG_PORT = int(os.environ.get("PG_PORT", "5432"))
 PG_DB = os.environ.get("PG_DB", "sleepdata")
 PG_USER = os.environ.get("PG_USER", "sleepsync")
-PG_PASS = os.environ.get("PG_PASS", "sleepsync_local")
+PG_PASS = os.environ.get("PG_PASS", "")
 
 DEFAULT_ZONE = os.environ.get("ZONE", "left")
 

@@ -10,15 +10,18 @@ Outputs a per-stage analysis and recommended settings.
 """
 
 import json
+import os
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from collections import defaultdict
 
 # ── Config ──────────────────────────────────────────────────────────────────
+# Credentials and site addresses come from the environment. Never hardcode them.
 
-HA_TOKEN = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiI0ZDkxMTM5NjE2Yzk0OTAzOGYwZDllMzc1OGM1ODE1YiIsImlhdCI6MTc3Mjc0MjczMCwiZXhwIjoyMDg4MTAyNzMwfQ.u3MI5cK4KrnYkCZ_EODYS7LHX4BNkFbf74exeZdkQF0"
-HA_URL = "http://192.168.0.106:8123"
-HEALTH_EXPORT = "/Users/mikemones/Documents/GitHub/HomeAssistant/HealthAutoExport-2026-02-23-2026-03-09.json"
+HA_TOKEN = os.environ.get("HA_TOKEN", "")
+HA_URL = os.environ.get("HA_URL", "http://<ha-host>:8123")
+HEALTH_EXPORT = os.environ.get(
+    "HEALTH_EXPORT", "HealthAutoExport-YYYY-MM-DD-YYYY-MM-DD.json")
 ZONE = "left"
 EST = timezone(timedelta(hours=-5))
 EDT = timezone(timedelta(hours=-4))
