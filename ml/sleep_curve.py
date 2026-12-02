@@ -272,7 +272,7 @@ def print_recommendation(profile: SleeperProfile) -> None:
 
 
 if __name__ == "__main__":
-    mike = SleeperProfile(
+    example_user = SleeperProfile(
         warmth="warm",
         preferred_bedtime=-7,
         wakes_cold_midnight=True,
@@ -282,4 +282,4 @@ if __name__ == "__main__":
         l3_duration_min=30,
         foot_warmer=0,
     )
-    print_recommendation(mike)
+    print_recommendation(example_user)

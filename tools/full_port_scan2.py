@@ -10,8 +10,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ZONES = {
-    "Zone 1": "192.168.0.159",
-    "Zone 2": "192.168.0.211",
+    "Zone 1": "192.0.2.159",
+    "Zone 2": "192.0.2.211",
 }
 
 def check_port(ip, port):

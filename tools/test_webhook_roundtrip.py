@@ -8,7 +8,7 @@ Usage:
     python3 tools/test_webhook_roundtrip.py
 
     # Or with local URL:
-    export HA_TOKEN="..." HA_URL="http://192.168.0.106:8123"
+    export HA_TOKEN="..." HA_URL="http://192.0.2.106:8123"
     python3 tools/test_webhook_roundtrip.py --local
 """
 
@@ -19,7 +19,7 @@ import time
 import urllib.request
 import urllib.error
 
-HA_URL = os.environ.get("HA_URL", "https://71gpwlkh7etf6xbve4xol5rdbfrovjt6.ui.nabu.casa")
+HA_URL = os.environ.get("HA_URL", "https://example.ui.nabu.casa")
 HA_TOKEN = os.environ.get("HA_TOKEN", "")
 WEBHOOK_ID = "apple_health_import"
 STAGE_ENTITY = "input_text.apple_health_sleep_stage"
@@ -80,7 +80,7 @@ def main():
         sys.exit(1)
 
     use_local = "--local" in sys.argv
-    local_url = "http://192.168.0.106:8123"
+    local_url = "http://192.0.2.106:8123"
 
     # --- Test 1: API connectivity ---
     print("\n1. API connectivity:")

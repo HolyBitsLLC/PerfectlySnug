@@ -2,7 +2,7 @@
 """Quick check of key entities via Nabu Casa."""
 import os, urllib.request, json, sys
 
-HA_URL = os.environ.get("HA_URL", "https://71gpwlkh7etf6xbve4xol5rdbfrovjt6.ui.nabu.casa")
+HA_URL = os.environ.get("HA_URL", "https://example.ui.nabu.casa")
 TOKEN = os.environ.get("HA_TOKEN")
 if not TOKEN:
     sys.exit("Set HA_TOKEN env var")

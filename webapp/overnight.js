@@ -1,7 +1,7 @@
 // Overnight Temperature Tracker — Read-only dashboard
 // Polls HA API for sensor history and live state, renders charts.
 
-const HA_URL = "http://192.168.0.106:8123";
+const HA_URL = "http://192.0.2.106:8123";
 const POLL_INTERVAL = 30_000; // 30s live refresh
 
 // Stage target temps (from controller v2 correlation analysis)

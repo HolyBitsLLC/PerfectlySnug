@@ -4,7 +4,7 @@ import asyncio
 import struct
 import websockets
 
-ZONES = {"Left (zone1)": "192.168.0.159", "Right (zone2)": "192.168.0.211"}
+ZONES = {"Left (zone1)": "192.0.2.159", "Right (zone2)": "192.0.2.211"}
 
 MSG_GROUP_CTRL = 2
 CTRL_CMD_GET_SETTINGS = 3

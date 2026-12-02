@@ -22,7 +22,7 @@ txt = OUT / f"broad_{ts}.txt"
 
 # No IP filter — capture ALL traffic involving either topper IP
 # Use promiscuous mode explicitly
-bpf = "host 192.168.0.159 or host 192.168.0.211"
+bpf = "host 192.0.2.159 or host 192.0.2.211"
 
 print("=" * 50)
 print("  Broad capture — all topper traffic")

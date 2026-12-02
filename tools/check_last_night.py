@@ -6,7 +6,7 @@ import sys
 from urllib.request import Request, urlopen
 from datetime import datetime, timedelta, timezone
 
-HA_URL = "http://192.168.0.106:8123"
+HA_URL = "http://192.0.2.106:8123"
 TOKEN = os.environ.get("HA_TOKEN", "")
 if not TOKEN:
     print("Set HA_TOKEN environment variable first: export HA_TOKEN='your_token'")

@@ -5,7 +5,7 @@ import json
 import time
 from pathlib import Path
 
-ZONES = {"zone1": "192.168.0.159", "zone2": "192.168.0.211"}
+ZONES = {"zone1": "192.0.2.159", "zone2": "192.0.2.211"}
 OUT = Path(__file__).parent.parent / "docs" / "probe_results.json"
 
 # Only the most likely paths — keep it short to avoid overwhelming the slow server

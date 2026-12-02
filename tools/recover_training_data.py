@@ -19,7 +19,7 @@ Output:
 
 Usage:
     python3 PerfectlySnug/tools/recover_training_data.py
-    python3 PerfectlySnug/tools/recover_training_data.py --influx-host 192.168.0.106
+    python3 PerfectlySnug/tools/recover_training_data.py --influx-host 192.0.2.106
 """
 
 import argparse
@@ -29,7 +29,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-INFLUX_URL = "http://192.168.0.106:8086"
+INFLUX_URL = "http://192.0.2.106:8086"
 INFLUX_DB = "perfectly_snug"
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "ml" / "state"
 
@@ -262,8 +262,8 @@ def main():
     parser = argparse.ArgumentParser(
         description="Recover training data from InfluxDB history")
     parser.add_argument(
-        "--influx-host", default="192.168.0.106",
-        help="InfluxDB host IP (default: 192.168.0.106)")
+        "--influx-host", default="192.0.2.106",
+        help="InfluxDB host IP (default: 192.0.2.106)")
     parser.add_argument(
         "--start-date", default="2026-03-05",
         help="First night to recover (default: 2026-03-05)")

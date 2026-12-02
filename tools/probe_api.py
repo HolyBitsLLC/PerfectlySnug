@@ -2,7 +2,7 @@
 """Probe topper HTTP endpoints to discover the API."""
 import http.client
 
-IP = "192.168.0.159"
+IP = "192.0.2.159"
 PATHS = [
     "/api", "/api/status", "/api/v1/status", "/status", "/state",
     "/api/info", "/info", "/data", "/api/data", "/settings",

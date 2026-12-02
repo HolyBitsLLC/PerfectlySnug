@@ -14,7 +14,7 @@ import signal
 from datetime import datetime
 from pathlib import Path
 
-ZONE_IPS = ["192.168.0.159", "192.168.0.211"]
+ZONE_IPS = ["192.0.2.159", "192.0.2.211"]
 OUT_DIR = Path(__file__).parent.parent / "docs" / "captures"
 
 if os.geteuid() != 0:

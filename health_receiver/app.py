@@ -2,7 +2,7 @@
 Health Auto Export → PostgreSQL Receiver
 =========================================
 Accepts webhook POSTs from the iOS "Health Auto Export" app and stores
-all metrics in PostgreSQL on the Pi (192.168.0.210).
+all metrics in PostgreSQL on the Pi (192.0.2.210).
 
 Endpoints:
   POST /api/health  — receives the full Health Auto Export JSON payload
@@ -31,10 +31,11 @@ DB_HOST = os.environ.get("DB_HOST", "127.0.0.1")
 DB_PORT = os.environ.get("DB_PORT", "5432")
 DB_NAME = os.environ.get("DB_NAME", "sleepdata")
 DB_USER = os.environ.get("DB_USER", "sleepsync")
-DB_PASS = os.environ.get("DB_PASS", "sleepsync_local")
+# Set DB_PASS in the environment (or a systemd EnvironmentFile). Never commit it.
+DB_PASS = os.environ.get("DB_PASS", "")
 
 # Optional: Home Assistant API for entity updates (fallback if automation misses)
-HA_URL = os.environ.get("HA_URL", "http://192.168.0.106:8123")
+HA_URL = os.environ.get("HA_URL", "http://192.0.2.106:8123")
 HA_TOKEN = os.environ.get("HA_TOKEN", "")
 
 app = FastAPI(title="Health Receiver", version="1.0")

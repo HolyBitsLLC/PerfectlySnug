@@ -11,8 +11,8 @@ Everything in this directory is **not in use** and should not be imported.
 | `ml/serve.py` | HTTP prediction server — never called by any integration |
 | `ml/train.py` | Manual CLI training script — never automated |
 | `ml/train_stage_classifier.py` | Sleep stage classifier — garbage training data, results unusable |
-| `ml/state/controller_state.json` | State file for the dead `ml/controller.py` |
-| `ml/state/recovered_training_data.json` | Only 23 samples, mostly invalid |
+| `ml/state/controller_state.json` | State file for the dead `ml/controller.py` — **removed** (contained real per-night health telemetry; regenerate locally if needed) |
+| `ml/state/recovered_training_data.json` | Only 23 samples, mostly invalid — **removed** (contained real per-night health telemetry) |
 | `config/ha_apple_health_automation.json` | v1 automation with wrong field names — silently drops all data |
 | `appdaemon/sleep_controller.py` | v1 controller, replaced by v3 |
 | `appdaemon/sleep_controller_v2.py` | v2 controller, replaced by v3 |

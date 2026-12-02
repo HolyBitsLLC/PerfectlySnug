@@ -11,7 +11,7 @@ Usage:
 
 Then on iPhone:
     Settings → Wi-Fi → tap (i) on your network → Configure Proxy → Manual
-    Server: 192.168.0.38  (your Mac's IP)
+    Server: 192.0.2.38  (your Mac's IP)
     Port: 8888
 """
 import http.server
@@ -26,7 +26,7 @@ from urllib.parse import urlparse
 LOG_DIR = Path(__file__).parent.parent / "docs" / "proxy_logs"
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 
-TOPPER_IPS = {"192.168.0.159", "192.168.0.211"}
+TOPPER_IPS = {"192.0.2.159", "192.0.2.211"}
 PORT = 8888
 
 log_entries = []
@@ -194,7 +194,7 @@ if __name__ == "__main__":
     print()
     print("  On your iPhone:")
     print("    Settings → Wi-Fi → tap (i) → Configure Proxy → Manual")
-    print("    Server: 192.168.0.38")
+    print("    Server: 192.0.2.38")
     print(f"    Port:   {PORT}")
     print()
     print("  Then open the Perfectly Snug app and use it normally.")

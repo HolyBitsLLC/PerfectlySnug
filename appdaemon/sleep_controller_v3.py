@@ -29,6 +29,7 @@ Control loop (every 5 min):
 """
 
 import json
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -105,15 +106,16 @@ LEARNING_HISTORY_NIGHTS = 7
 # Room temperature sensor — configurable via apps.yaml
 ROOM_TEMP_ENTITY_DEFAULT = "sensor.superior_6000s_temperature"
 
-# Notification entity
-NOTIFY_SERVICE = "notify/mobile_app_mike_mones_iphone_14"
+# Notification service — override via apps.yaml (notify_service)
+NOTIFY_SERVICE = "notify/mobile_app_example_phone"
 
-# PostgreSQL logging (Pi at 192.168.0.75)
-POSTGRES_HOST_DEFAULT = "192.168.0.75"
+# PostgreSQL logging (Pi at 192.0.2.75)
+POSTGRES_HOST_DEFAULT = "192.0.2.75"
 POSTGRES_PORT = 5432
 POSTGRES_DB = "sleepdata"
 POSTGRES_USER = "sleepsync"
-POSTGRES_PASS = "sleepsync_local"
+# Set PG_PASS in the AppDaemon environment (or apps.yaml). Never commit it.
+POSTGRES_PASS = os.environ.get("PG_PASS", "")
 
 # ── Entity Mappings ──────────────────────────────────────────────────────
 
@@ -184,6 +186,7 @@ class SleepController(hass.Hass):
         self.room_temp_entity = self.args.get(
             "room_temp_entity", ROOM_TEMP_ENTITY_DEFAULT)
         self.pg_host = self.args.get("postgres_host", POSTGRES_HOST_DEFAULT)
+        self.notify_service = self.args.get("notify_service", NOTIFY_SERVICE)
 
         self.zones = ["left"]
         self.zone_state = {}
@@ -964,7 +967,7 @@ class SleepController(hass.Hass):
         """
         try:
             self.call_service(
-                NOTIFY_SERVICE,
+                self.notify_service,
                 title="Good morning! ☀️",
                 message=f"How did you sleep? ({duration_h:.1f}h, {override_count} adjustments)",
                 data={
@@ -1127,7 +1130,7 @@ class SleepController(hass.Hass):
 
     def _notify(self, message):
         try:
-            self.call_service(NOTIFY_SERVICE, message=message, title="SleepSync")
+            self.call_service(self.notify_service, message=message, title="SleepSync")
         except (TypeError, AttributeError, ConnectionError) as e:
             self.log(f"Notify failed: {e}", level="WARNING")
 

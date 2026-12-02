@@ -7,7 +7,7 @@ import asyncio
 import struct
 import websockets
 
-ZONES = {"Left (zone1)": "192.168.0.159", "Right (zone2)": "192.168.0.211"}
+ZONES = {"Left (zone1)": "192.0.2.159", "Right (zone2)": "192.0.2.211"}
 
 # Protocol constants from APK source
 MSG_GROUP_CTRL = 2

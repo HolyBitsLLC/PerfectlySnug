@@ -23,14 +23,14 @@
         "sleep_core_min": "{{ trigger.json.sleep_core_min | default(0) }}",
         "sleep_awake_min": "{{ trigger.json.sleep_awake_min | default(0) }}",
         "wrist_temp": "{{ trigger.json.wrist_temp | default(0) }}",
-        "person": "{{ trigger.json.person | default('mike') }}"
+        "person": "{{ trigger.json.person | default('example_user') }}"
       }
     },
     {
       "service": "logbook.log",
       "data": {
         "name": "Apple Health",
-        "message": "Imported sleep data for {{ trigger.json.person | default('mike') }}"
+        "message": "Imported sleep data for {{ trigger.json.person | default('example_user') }}"
       }
     }
   ]

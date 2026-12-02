@@ -183,7 +183,7 @@ HEALTH_ENTITIES = {
 }
 
 # Notification entity for alerts
-NOTIFY_SERVICE = "notify/mobile_app_mike_mones_iphone_14"
+NOTIFY_SERVICE = "notify/mobile_app_example_phone"
 # Alert if no body data for this many consecutive loops
 NO_DATA_ALERT_LOOPS = 6  # 6 × 5 min = 30 min
 
@@ -1383,7 +1383,7 @@ class SleepController(hass.Hass):
         return progress is not None and progress > 0
 
     def _notify(self, message):
-        """Send a push notification to Mike's iPhone."""
+        """Send a push notification to the configured phone."""
         try:
             self.call_service(
                 NOTIFY_SERVICE,
@@ -1528,7 +1528,7 @@ class SleepController(hass.Hass):
         }).encode()
 
         url = ("https://api.github.com/repos/"
-               "mike-mones/PerfectlySnug/issues")
+               "HolyBitsLLC/PerfectlySnug/issues")
         req = urllib.request.Request(
             url,
             data=payload,

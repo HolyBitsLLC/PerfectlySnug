@@ -5,7 +5,7 @@ import struct
 from datetime import datetime
 import websockets
 
-ZONES = {"L": "192.168.0.159", "R": "192.168.0.211"}
+ZONES = {"L": "192.0.2.159", "R": "192.0.2.211"}
 MSG_GROUP_CTRL = 2
 CTRL_CMD_GET_SETTINGS = 3
 CTRL_MSG_SETTING = 2

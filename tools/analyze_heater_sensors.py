@@ -16,7 +16,7 @@ import os
 import time
 from urllib.request import Request, urlopen
 
-HA_URL = "http://192.168.0.106:8123"
+HA_URL = "http://192.0.2.106:8123"
 HA_TOKEN = os.environ.get("HA_TOKEN", "")
 
 SENSORS = {

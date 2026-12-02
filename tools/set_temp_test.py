@@ -9,7 +9,7 @@ import asyncio
 import struct
 import websockets
 
-IP = "192.168.0.159"  # Left side (zone1)
+IP = "192.0.2.159"  # Left side (zone1)
 URL = f"ws://{IP}/PSWS"
 
 # Protocol constants

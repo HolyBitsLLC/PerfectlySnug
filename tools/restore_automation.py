@@ -14,7 +14,7 @@ import os
 import sys
 import urllib.request
 
-HA_URL = os.environ.get("HA_URL", "https://71gpwlkh7etf6xbve4xol5rdbfrovjt6.ui.nabu.casa")
+HA_URL = os.environ.get("HA_URL", "https://example.ui.nabu.casa")
 HA_TOKEN = os.environ["HA_TOKEN"]
 
 automation = {

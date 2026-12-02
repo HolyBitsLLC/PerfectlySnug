@@ -15,8 +15,8 @@ from pathlib import Path
 import websockets
 
 ZONES = {
-    "zone1": "192.168.0.159",
-    "zone2": "192.168.0.211",
+    "zone1": "192.0.2.159",
+    "zone2": "192.0.2.211",
 }
 
 LOG_DIR = Path(__file__).parent.parent / "docs" / "ws_logs"

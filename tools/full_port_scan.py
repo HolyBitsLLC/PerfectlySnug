@@ -10,8 +10,8 @@ import socket
 import sys
 import time
 
-ZONE_1 = "192.168.0.159"
-ZONE_2 = "192.168.0.211"
+ZONE_1 = "192.0.2.159"
+ZONE_2 = "192.0.2.211"
 
 
 def scan_all_ports(ip, batch_size=500, timeout=0.3):

@@ -36,7 +36,7 @@ from datetime import datetime
 
 HA_URL = os.environ.get("HA_URL", "").rstrip("/")
 HA_TOKEN = os.environ.get("HA_TOKEN", "")
-TOPPER_LEFT_IP = "192.168.0.159"
+TOPPER_LEFT_IP = "192.0.2.159"
 WEBHOOK_ID = "apple_health_import"
 
 # Test markers -- distinctive values for verification
@@ -535,7 +535,7 @@ def test_layer7():
         "sensor.smart_topper_left_side_body_sensor_left": "Body L",
         "sensor.smart_topper_left_side_ambient_temperature": "Ambient",
         "switch.smart_topper_left_side_running": "Running",
-        "person.michael_mones": "Person",
+        "person.example_user": "Person",
         "automation.topper_pre_cool_start_9_pm": "Pre-cool",
         "automation.topper_morning_off_9_30_am": "Morning-off",
         "automation.topper_vacation_mode_not_home_by_1_am": "Vacation",
@@ -557,11 +557,11 @@ def test_layer7():
         for eid, label, val in missing:
             f(f"  {label}: {eid} = {val or 'NOT FOUND'}")
 
-    home = get_state("person.michael_mones")
+    home = get_state("person.example_user")
     if home == "home":
-        p("Mike is home -- pre-cool WILL fire at 9 PM")
+        p("User is home -- pre-cool WILL fire at 9 PM")
     else:
-        w(f"Mike is '{home}' -- pre-cool may not fire (requires 'home')")
+        w(f"User is '{home}' -- pre-cool may not fire (requires 'home')")
 
     return len(missing) == 0
 

@@ -11,8 +11,8 @@ import http.client
 import json
 from pathlib import Path
 
-ZONE_1 = "192.168.0.159"
-ZONE_2 = "192.168.0.211"
+ZONE_1 = "192.0.2.159"
+ZONE_2 = "192.0.2.211"
 OUTPUT_DIR = Path(__file__).parent.parent / "docs" / "web_dump"
 
 

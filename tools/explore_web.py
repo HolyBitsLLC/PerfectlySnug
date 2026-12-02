@@ -16,8 +16,8 @@ import json
 import sys
 
 TOPPER_IPS = {
-    "zone_1": "192.168.0.159",
-    "zone_2": "192.168.0.211",
+    "zone_1": "192.0.2.159",
+    "zone_2": "192.0.2.211",
 }
 
 # Common web paths to probe (GET only)
