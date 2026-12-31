@@ -13,7 +13,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .client import raw_to_celsius
+from .client import raw_setpoint_to_celsius, raw_to_celsius
 from .const import (
     DOMAIN,
     MANUFACTURER,
@@ -128,6 +128,8 @@ class PerfectlySnugTempSensor(
         if self.coordinator.data and self._zone in self.coordinator.data:
             raw = self.coordinator.data[self._zone].get(self._setting_id)
             if raw is not None:
+                if self._setting_id == SETTING_TEMP_SETPOINT:
+                    return raw_setpoint_to_celsius(raw)
                 return raw_to_celsius(raw)
         return None
 

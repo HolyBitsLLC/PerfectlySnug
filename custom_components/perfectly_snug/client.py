@@ -25,8 +25,19 @@ RETRY_BASE_DELAY = 1.0  # seconds, doubles each attempt
 
 
 def raw_to_celsius(raw: int) -> float:
-    """Convert raw sensor value to Celsius. Only valid for TA, TSR, TSC, TSL, TempSP."""
+    """Convert raw sensor value to Celsius. Only valid for TA, TSR, TSC, TSL."""
     return round((raw - 32768) / 100, 2)
+
+
+def raw_setpoint_to_celsius(raw: int) -> float:
+    """Convert the raw setpoint (TempSP) to Celsius.
+
+    Firmware 3.0.4.0 was seen reporting 4100, which is taken as
+    41.00 C with no offset. Values of 32768 and up use the offset formula.
+    """
+    if raw < 32768:
+        return round(raw / 100, 2)
+    return raw_to_celsius(raw)
 
 
 class TopperClient:
