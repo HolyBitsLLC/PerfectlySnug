@@ -62,7 +62,8 @@ POLL_SETTINGS = [
     SETTING_PROFILE_ENABLE, SETTING_COOLING_MODE,
 ]
 
-# Temperature sensor setting IDs (confirmed accurate with (raw-32768)/100 formula)
+# Temperature sensor setting IDs. All use (raw-32768)/100, except that the setpoint
+# may also arrive as plain raw/100 (see raw_setpoint_to_celsius in client.py).
 TEMP_SETTINGS = {
     SETTING_TEMP_SETPOINT, SETTING_TEMP_AMBIENT,
     SETTING_TEMP_SENSOR_RIGHT, SETTING_TEMP_SENSOR_CENTER, SETTING_TEMP_SENSOR_LEFT,
